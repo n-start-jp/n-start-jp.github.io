@@ -380,6 +380,7 @@ body.nav-open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45d
 .cform .f-msg{margin-top:18px;padding:16px 18px;background:var(--gray);border-left:4px solid var(--hl);font-size:15px}
 .cform .f-msg p{margin:0 0 10px}.cform .f-msg p:last-child{margin:0}
 .cform button[disabled]{opacity:.6}
+.cform .f-btns .btn-main,.cform .f-msg .btn-main{background:#14202d;color:#fff}
 .f-btns{display:flex;flex-wrap:wrap;gap:12px}
 .cform .f-msg .btn{margin:0 10px 10px 0}
 @media (max-width:760px){.f-btns .btn{width:100%}}

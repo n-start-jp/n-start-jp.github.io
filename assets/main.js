@@ -22,8 +22,8 @@
   [].forEach.call(fs,function(f){
     var btn=f.querySelector('button[type=submit]'),mb=f.querySelector('[data-mail]'),box=document.createElement('div');box.className='f-msg';box.setAttribute('role','status');box.hidden=true;f.appendChild(box);
     function val(n){var e=f.querySelector('[name="'+n+'"]');return e?e.value.trim():'';}
-    function text(){return ['会社名','お名前','電話番号','材質','材料','数量','納期'].map(function(n){return '【'+n+'】'+val(n);}).join('\n')+'\n【ご相談の内容】\n'+val('ご相談の内容').slice(0,600)+'\n\n※図面・写真をこのメールに添付してください\n';}
-    function mail(){return 'mailto:sales@n-start.jp?subject='+encodeURIComponent('見積り・相談の依頼（'+val('会社名')+'）')+'&body='+encodeURIComponent(text());}
+    function text(mx){var v=val('ご相談の内容');if(mx&&v.length>mx)v=v.slice(0,mx)+'\n（長いため途中までです。続きは、画面の「内容をコピーする」から貼り付けてください）';return ['会社名','お名前','電話番号','材質','材料','数量','納期'].map(function(n){return '【'+n+'】'+val(n);}).join('\n')+'\n【ご相談の内容】\n'+v+'\n\n※図面・写真をこのメールに添付してください\n';}
+    function mail(){return 'mailto:sales@n-start.jp?subject='+encodeURIComponent('見積り・相談の依頼（'+val('会社名')+'）')+'&body='+encodeURIComponent(text(600));}
     function show(t,m){box.hidden=false;box.innerHTML='';var p=document.createElement('p');p.textContent=t;box.appendChild(p);if(!m)return;
       var a=document.createElement('a');a.className='btn btn-key';a.href=mail();a.textContent='入力した内容でメールを開く';box.appendChild(a);
       if(navigator.clipboard){var c=document.createElement('button');c.type='button';c.className='btn btn-main';c.textContent='内容をコピーする';c.onclick=function(){navigator.clipboard.writeText(text()).then(function(){c.textContent='コピーしました';});};box.appendChild(c);}}
