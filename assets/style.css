@@ -371,7 +371,7 @@ body.nav-open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45d
 .cform h3{font-size:18px;font-weight:900;margin-bottom:20px}
 .cform label{display:block;font-size:14px;font-weight:700;margin-bottom:16px}
 .cform label b{display:inline-block;margin-left:8px;padding:1px 8px;font-size:11px;background:var(--main);color:#fff;vertical-align:1px}
-.cform input,.cform textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);font:inherit;font-weight:400;background:var(--gray)}
+.cform input,.cform textarea,.cform select{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);font:inherit;font-weight:400;background:var(--gray)}
 .cform input:focus,.cform textarea:focus{outline:2px solid var(--hl);background:#fff}
 .cform input[type=file]{background:#fff;padding:10px}
 .cform .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
@@ -418,6 +418,19 @@ body.nav-open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45d
 .needs-box .needs-grid{grid-template-columns:repeat(4,1fr)}
 .rel{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .works-3{grid-template-columns:repeat(3,1fr)}
+.cs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;list-style:none;padding:0;margin:0 0 32px}
+.cs>li{background:#fff;border:1px solid var(--line);border-top:4px solid var(--main);display:flex;flex-direction:column;margin:0}
+.cs .ph{background:var(--gray);aspect-ratio:4/3;overflow:hidden}
+.cs .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cs .bd{padding:22px 24px}
+.cs>li.wide{grid-column:1/-1;flex-direction:row}
+.cs>li.wide .ph{flex:0 0 46%;aspect-ratio:16/9}
+@media (max-width:760px){.cs>li.wide{flex-direction:column}.cs>li.wide .ph{flex:none}}
+.cs h3{font-size:18px;font-weight:900;margin:0 0 12px;line-height:1.5}
+.cs dl{display:grid;grid-template-columns:5.5em 1fr;gap:6px 12px;font-size:14px;margin:0;line-height:1.7}
+.cs dt{font-weight:700;color:var(--sub)}
+.cs dd{margin:0}
+@media (max-width:760px){.cs{grid-template-columns:1fr}.cs .bd{padding:18px}}
 .nf{padding:200px 0 140px;text-align:center}
 .nf .en{font-family:var(--en);font-size:120px;font-weight:700;line-height:1;color:var(--key)}
 .nf h1{font-size:22px;font-weight:900;margin:18px 0 12px}
@@ -497,4 +510,68 @@ body.nav-open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45d
 /* 2026-11-26：メニューが6項目になったので、幅の狭いPC画面で折り返さないようにする（色・形は変えない） */
 .gnav>a{white-space:nowrap}
 @media (min-width:1101px) and (max-width:1200px){.gnav{gap:18px;font-size:13px}}
+
+/* ===== 2026-12-19 デザイン刷新（社長「この動画を参考にして作り直して」）：
+   製造業らしい配色（鉄の紺＋安全黄）・図面の方眼・寸法線の見出し・スクロールで出る動き。
+   すべて data-theme="steel" の時だけ効く。元に戻す時は THEME を "blue" にしてビルドし直す ===== */
+html[data-theme="steel"]{--main:#14202d;--main-d:#0b131c;--rgb:11,19,28;--key:#14202d;--btn:#f2b705;--btn-h:#ffcb2e;--btn-fg:#14202d;--hl:#f2b705;--hl-t:#9a7300;--hero-en:#f2b705;--soft:#ece7da;--gray:#f3f1ec;--line:#dcd8cf;--ink:#15191e}
+html[data-theme="steel"] body{background:#fbfaf7}
+html[data-theme="steel"] ::selection{background:#f2b705;color:#14202d}
+/* 図面の方眼（一番上と灰色の段） */
+html[data-theme="steel"] .hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:40px 40px}
+html[data-theme="steel"] .bg-gray,html[data-theme="steel"] .sec-first{
+  background-color:var(--gray);
+  background-image:linear-gradient(rgba(20,32,45,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,32,45,.045) 1px,transparent 1px);
+  background-size:28px 28px}
+html[data-theme="steel"] .hero h1{letter-spacing:.02em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+html[data-theme="steel"] .hero-en:before{content:"";display:inline-block;width:28px;height:2px;background:var(--hl);vertical-align:middle;margin-right:12px}
+html[data-theme="steel"] .hero-big{color:transparent;-webkit-text-stroke:1px rgba(242,183,5,.22)}
+html[data-theme="steel"] .btn{border-radius:2px}
+html[data-theme="steel"] .btn-key{background:var(--btn);color:var(--btn-fg)}
+html[data-theme="steel"] .btn-key:hover{background:var(--btn-h)}
+html[data-theme="steel"] .hd-btn{color:var(--btn-fg)}
+html[data-theme="steel"] .doc table.spec th{color:#fff;background:#14202d}
+.doc .cs,.doc .col-list{padding-left:0}
+@media (max-width:760px){.doc .tw:before{content:"表は横に動かせます";display:block;font-size:12px;color:var(--sub);margin-bottom:6px}}
+.doc .tw{overflow-x:auto;margin:0 0 24px}
+.doc .tw table{display:table;width:100%;min-width:620px;border-collapse:collapse;font-size:14px;background:#fff}
+.doc .tw thead{display:table-header-group}.doc .tw tbody{display:table-row-group}.doc .tw tr{display:table-row}
+.doc .tw th,.doc .tw td{display:table-cell;width:auto;padding:12px 14px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
+.doc .tw thead th{background:#14202d;color:#fff}.doc .tw tbody th{background:var(--gray);white-space:nowrap}
+.checks-done li:before,.docs li:before{background:var(--hl)!important;border-color:var(--hl)!important}
+@media (max-width:760px){.svc h3{padding-right:64px}}
+/* 数字の帯 */
+html[data-theme="steel"] .feat ul{background:#14202d;color:#fff;box-shadow:0 18px 50px rgba(11,19,28,.28)}
+html[data-theme="steel"] .feat li{border-right-color:rgba(255,255,255,.12)}
+html[data-theme="steel"] .feat b{color:#f2b705}
+html[data-theme="steel"] .feat span{color:rgba(255,255,255,.86)}
+/* 見出し：寸法線のような線と目盛り */
+html[data-theme="steel"] .ttl .en{color:var(--key);position:relative;display:inline-block;padding-bottom:14px}
+html[data-theme="steel"] .ttl .en:after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;
+  border-left:2px solid var(--hl);border-right:2px solid var(--hl);
+  background:linear-gradient(var(--hl),var(--hl)) center/100% 2px no-repeat}
+html[data-theme="steel"] .ttl h2:before{background:var(--key);height:2px}
+/* カード：角の印と浮き上がり */
+html[data-theme="steel"] .cases li,html[data-theme="steel"] .svc li,html[data-theme="steel"] .works div{transition:transform .25s ease,box-shadow .25s ease}
+html[data-theme="steel"] .cases li:hover,html[data-theme="steel"] .svc li:hover,html[data-theme="steel"] .works div:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(20,32,45,.12)}
+html[data-theme="steel"] .cases li{border-top-color:var(--hl)}
+html[data-theme="steel"] .svc .n{color:transparent;-webkit-text-stroke:1px #c9c2b0}
+html[data-theme="steel"] .svc .items span:before{background:var(--hl)}
+html[data-theme="steel"] .spec th{background:#14202d}
+html[data-theme="steel"] .mats span{background:#14202d;color:#fff}
+html[data-theme="steel"] .cta{background:#0b131c}
+html[data-theme="steel"] .cta:after{color:transparent;-webkit-text-stroke:1px rgba(242,183,5,.18)}
+html[data-theme="steel"] .logo i{background:#14202d;color:#f2b705}
+html[data-theme="steel"] .mbar .m{background:#f2b705;color:#14202d}
+/* スクロールで下からふわっと出る（動きを減らす設定の端末では出さない） */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+/* 12/19 点検の直し：紺地の MESSAGE 見出し／フッターの並び／メールの途中改行／見出しの改行位置 */
+html[data-theme="steel"] .msg .ttl .en{color:#fff}
+.fcols{align-items:flex-start}
+a[href^="mailto:"]{white-space:nowrap}
+.nw{white-space:nowrap;display:inline-block}
 
