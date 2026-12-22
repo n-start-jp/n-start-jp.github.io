@@ -18,24 +18,30 @@
   nums.forEach(function(n){io2.observe(n);});
 })();
 (function(){
-  var fs=document.querySelectorAll('form.cform');if(!fs.length||!window.fetch||!window.FormData)return;
+  var fs=document.querySelectorAll('form.cform');if(!fs.length)return;var GAS='';
   [].forEach.call(fs,function(f){
-    var btn=f.querySelector('button[type=submit]'),box=document.createElement('div');box.className='f-msg';box.setAttribute('role','status');box.hidden=true;btn.parentNode.insertBefore(box,btn.nextSibling);
+    var btn=f.querySelector('button[type=submit]'),mb=f.querySelector('[data-mail]'),box=document.createElement('div');box.className='f-msg';box.setAttribute('role','status');box.hidden=true;f.appendChild(box);
     function val(n){var e=f.querySelector('[name="'+n+'"]');return e?e.value.trim():'';}
-    function mail(){
-      var b=['会社名','お名前','電話番号','材質','材料','数量','納期'].map(function(n){return '【'+n+'】'+val(n);}).join('\n')+'\n【ご相談の内容】\n'+val('ご相談の内容').slice(0,600)+'\n\n※図面・写真をこのメールに添付してください\n';
-      return 'mailto:sales@n-start.jp?subject='+encodeURIComponent('見積り・相談の依頼（'+val('会社名')+'）')+'&body='+encodeURIComponent(b);
-    }
-    function show(t,m){box.hidden=false;box.innerHTML='';var p=document.createElement('p');p.textContent=t;box.appendChild(p);if(m){var a=document.createElement('a');a.className='btn btn-key';a.href=mail();a.textContent='入力した内容でメールを開く';box.appendChild(a);}}
+    function text(){return ['会社名','お名前','電話番号','材質','材料','数量','納期'].map(function(n){return '【'+n+'】'+val(n);}).join('\n')+'\n【ご相談の内容】\n'+val('ご相談の内容').slice(0,600)+'\n\n※図面・写真をこのメールに添付してください\n';}
+    function mail(){return 'mailto:sales@n-start.jp?subject='+encodeURIComponent('見積り・相談の依頼（'+val('会社名')+'）')+'&body='+encodeURIComponent(text());}
+    function show(t,m){box.hidden=false;box.innerHTML='';var p=document.createElement('p');p.textContent=t;box.appendChild(p);if(!m)return;
+      var a=document.createElement('a');a.className='btn btn-key';a.href=mail();a.textContent='入力した内容でメールを開く';box.appendChild(a);
+      if(navigator.clipboard){var c=document.createElement('button');c.type='button';c.className='btn btn-main';c.textContent='内容をコピーする';c.onclick=function(){navigator.clipboard.writeText(text()).then(function(){c.textContent='コピーしました';});};box.appendChild(c);}}
+    if(mb)mb.addEventListener('click',function(){if(!f.reportValidity())return;if(window.gtag)gtag('event','mail_form_open',{form_page:location.pathname});show('メールが開いたら、図面を添付して sales@n-start.jp へお送りください。メールが開かない時は、内容をコピーして、いつものメールからお送りください。',true);location.href=mail();});
     f.addEventListener('submit',function(e){
+      if(!window.fetch||!window.FormData||!window.Promise)return;
       e.preventDefault();if(btn.disabled)return;
-      var fi=f.querySelector('input[type=file]');
-      if(fi&&fi.files[0]&&fi.files[0].size>10*1024*1024){show('図面のファイルが10MBを超えています。お手数ですが、下のボタンからメールでお送りください。',true);return;}
-      btn.disabled=true;show('送信しています。30秒ほどかかることがあります。',false);
-      var c=window.AbortController?new AbortController():null,done=false,t=setTimeout(function(){fail();if(c)c.abort();},30000);
-      function fail(){if(done)return;done=true;clearTimeout(t);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('ただいまフォームの受付を確認できませんでした。お手数ですが、下のボタンからメールでお送りください（図面はメールに添付してください）。',true);}
-      fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:c?c.signal:undefined})
-        .then(function(x){return x.json();}).then(function(j){if(done)return;if(String(j.success)==='true'){done=true;clearTimeout(t);location.href='/thanks/';}else fail();}).catch(fail);
+      var fi=f.querySelector('input[type=file]'),file=fi&&fi.files[0];
+      if(file&&file.size>10*1024*1024){show('図面のファイルが10MBを超えています。お手数ですが、メールでお送りください。',true);return;}
+      btn.disabled=true;show('送信しています。1分ほどかかることがあります。画面を閉じずにお待ちください。',false);
+      var done=false,t=setTimeout(fail,75000);
+      function fail(){if(done)return;done=true;clearTimeout(t);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);}
+      function ok(j){if(done)return;if(String(j.success)==='true'){done=true;clearTimeout(t);location.href='/thanks/';}else fail();}
+      if(GAS){
+        var d={page:location.pathname};new FormData(f).forEach(function(v,k){if(typeof v==='string')d[k]=v;});
+        new Promise(function(res,rej){if(!file)return res();var r=new FileReader();r.onload=function(){d.file={name:file.name,type:file.type,data:String(r.result).split(',')[1]};res();};r.onerror=rej;r.readAsDataURL(file);})
+          .then(function(){return fetch(GAS,{method:'POST',body:JSON.stringify(d)});}).then(function(x){return x.json();}).then(ok).catch(fail);
+      }else fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(x){return x.json();}).then(ok).catch(fail);
     });
   });
 })();

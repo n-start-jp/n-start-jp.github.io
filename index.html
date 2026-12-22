@@ -389,7 +389,7 @@
       </div>
     </div>
     <form class="cform" action="https://formsubmit.co/sales@n-start.jp" method="POST" enctype="multipart/form-data">
-      <h3>フォームでのお問い合わせ（図面・写真を添付できます）</h3>
+      <h3>フォームでのお問い合わせ</h3>
       <input type="hidden" name="_subject" value="【加工事業部サイト】お見積り・ご相談">
       <input type="hidden" name="_next" value="https://n-start-jp.github.io/thanks/">
       <input type="hidden" name="_template" value="table">
@@ -409,9 +409,8 @@
         <label>材質<input type="text" name="材質" placeholder="例：SUS304／SUS316L／分からない"></label>
         <label>材料<select name="材料"><option value="未定・相談したい">未定・相談したい</option><option value="材料支給">材料支給</option><option value="材料込み">材料込み</option></select></label>
       </div>
-      <label>図面・写真の添付（PDF・画像・DXF・DWG・ZIP）<input type="file" name="attachment" accept="image/*,.pdf,.dxf,.dwg,.zip"></label>
-      <p class="note">分からない項目は空欄で構いません。図面が複数ある場合は ZIP にまとめるか（10MBまで）、メールで sales@n-start.jp へお送りください。図面・数量・材質がそろってから、2営業日以内の回答を目安にしています。送信内容はフォーム送信サービス（FormSubmit）を経由して当社に届き、お見積り・ご連絡の目的以外には使用しません。</p>
-      <button class="btn btn-main" type="submit">この内容で送信する</button>
+      <p class="note">分からない項目は空欄で構いません。<b>図面・写真がある方は「図面を付けて送る」</b>を押すと、入力した内容が入ったメールが開きます。図面（PDF・画像・DXF・DWG・ZIP・手描きの写真）を添付してお送りください。図面・数量・材質がそろってから、2営業日以内の回答を目安にしています。送信内容はフォーム送信サービス（FormSubmit）を経由して当社に届き、お見積り・ご連絡の目的以外には使用しません。</p>
+      <div class="f-btns"><button class="btn btn-key" type="button" data-mail="1">図面を付けて送る（メールが開きます）</button><button class="btn btn-main" type="submit">図面なしで、内容だけ送る</button></div>
     </form>
     <div class="tpl">
       <h3>メールの書き方（コピーしてお使いください）</h3>
