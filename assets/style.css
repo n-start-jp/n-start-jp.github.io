@@ -377,6 +377,9 @@ body.nav-open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45d
 .cform .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
 .cform .note{margin:4px 0 20px}
 .cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cform .f-msg{margin-top:18px;padding:16px 18px;background:var(--gray);border-left:4px solid var(--hl);font-size:15px}
+.cform .f-msg p{margin:0 0 10px}.cform .f-msg p:last-child{margin:0}
+.cform button[disabled]{opacity:.6}
 .cform button{border:0;cursor:pointer;font-family:inherit}
 .methods{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .methods li{background:#fff;border:1px solid var(--line);border-top:4px solid var(--main);padding:30px 28px}

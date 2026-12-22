@@ -18,6 +18,28 @@
   nums.forEach(function(n){io2.observe(n);});
 })();
 (function(){
+  var fs=document.querySelectorAll('form.cform');if(!fs.length||!window.fetch||!window.FormData)return;
+  [].forEach.call(fs,function(f){
+    var btn=f.querySelector('button[type=submit]'),box=document.createElement('div');box.className='f-msg';box.setAttribute('role','status');box.hidden=true;btn.parentNode.insertBefore(box,btn.nextSibling);
+    function val(n){var e=f.querySelector('[name="'+n+'"]');return e?e.value.trim():'';}
+    function mail(){
+      var b=['会社名','お名前','電話番号','材質','材料','数量','納期'].map(function(n){return '【'+n+'】'+val(n);}).join('\n')+'\n【ご相談の内容】\n'+val('ご相談の内容').slice(0,600)+'\n\n※図面・写真をこのメールに添付してください\n';
+      return 'mailto:sales@n-start.jp?subject='+encodeURIComponent('見積り・相談の依頼（'+val('会社名')+'）')+'&body='+encodeURIComponent(b);
+    }
+    function show(t,m){box.hidden=false;box.innerHTML='';var p=document.createElement('p');p.textContent=t;box.appendChild(p);if(m){var a=document.createElement('a');a.className='btn btn-key';a.href=mail();a.textContent='入力した内容でメールを開く';box.appendChild(a);}}
+    f.addEventListener('submit',function(e){
+      e.preventDefault();if(btn.disabled)return;
+      var fi=f.querySelector('input[type=file]');
+      if(fi&&fi.files[0]&&fi.files[0].size>10*1024*1024){show('図面のファイルが10MBを超えています。お手数ですが、下のボタンからメールでお送りください。',true);return;}
+      btn.disabled=true;show('送信しています。30秒ほどかかることがあります。',false);
+      var c=window.AbortController?new AbortController():null,done=false,t=setTimeout(function(){fail();if(c)c.abort();},30000);
+      function fail(){if(done)return;done=true;clearTimeout(t);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('ただいまフォームの受付を確認できませんでした。お手数ですが、下のボタンからメールでお送りください（図面はメールに添付してください）。',true);}
+      fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:c?c.signal:undefined})
+        .then(function(x){return x.json();}).then(function(j){if(done)return;if(String(j.success)==='true'){done=true;clearTimeout(t);location.href='/thanks/';}else fail();}).catch(fail);
+    });
+  });
+})();
+(function(){
   if(typeof window.gtag!=='function')return;
   var p=location.pathname;
   document.addEventListener('click',function(e){
