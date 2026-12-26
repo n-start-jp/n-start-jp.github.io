@@ -596,6 +596,9 @@ a[href^="mailto:"]{white-space:nowrap}
 .mihon-head td{text-align:left}
 .mihon-scroll{overflow-x:auto}
 .mihon-body{min-width:640px}
+.msg .rep-ph img{object-position:center top}
+@media(max-width:1100px){.msg .ph.rep-ph{height:auto;aspect-ratio:1/1;width:100%;max-width:520px;margin:0 auto}}
+.rep-photo{width:240px;max-width:60%;height:auto;border-radius:6px;display:block;margin:0 0 16px}
 .mihon-hint{display:none;font-size:13px;color:#b3261e;font-weight:700;margin:0 0 6px}
 @media(max-width:720px){.mihon-hint{display:block}}
 @media(min-width:1101px){.fcols{display:grid;grid-template-columns:repeat(3,auto);gap:28px 48px}.fcols>.fnav:first-child{grid-column:1/-1;grid-template-columns:repeat(8,auto)}}
