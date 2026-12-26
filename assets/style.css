@@ -582,3 +582,21 @@ html[data-theme="steel"] .msg .ttl .en{color:#fff}
 a[href^="mailto:"]{white-space:nowrap}
 .nw{white-space:nowrap;display:inline-block}
 
+
+/* 2026-12-26 困りごと別の入口・寸法測定記録の見本 */
+.cases.trouble{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.cases.trouble{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.cases.trouble{grid-template-columns:1fr}}
+.mihon{border:2px solid var(--key,#1b2b4b);border-radius:6px;padding:20px;margin:20px 0;background:#fff;position:relative}
+.mihon-tag{display:inline-block;background:#b3261e;color:#fff;font-weight:700;padding:4px 14px;border-radius:3px;margin:0 0 14px;font-size:14px}
+.mihon table{width:100%;border-collapse:collapse;font-size:14px}
+.mihon th,.mihon td{border:1px solid #b9c0cc;padding:7px 9px;text-align:center;color:#1a2233}
+.mihon th{background:#eef1f6;font-weight:700;white-space:nowrap}
+.mihon-head{margin-bottom:14px}
+.mihon-head td{text-align:left}
+.mihon-scroll{overflow-x:auto}
+.mihon-body{min-width:640px}
+.mihon-hint{display:none;font-size:13px;color:#b3261e;font-weight:700;margin:0 0 6px}
+@media(max-width:720px){.mihon-hint{display:block}}
+@media(min-width:1101px){.fcols{display:grid;grid-template-columns:repeat(3,auto);gap:28px 48px}.fcols>.fnav:first-child{grid-column:1/-1;grid-template-columns:repeat(8,auto)}}
+@media(max-width:640px){.mihon{padding:12px}.mihon-head th,.mihon-head td{display:block;width:100%;box-sizing:border-box;text-align:left}.mihon-head tr{display:block}}
