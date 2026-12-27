@@ -7,6 +7,7 @@
 })();
 (function(){
   /* 2026-12-19 スクロールで出る動き・数字が増える動き（JS が動かない時は普通に表示される） */
+  return; /* 2026-12-27 社長指示：スクロールで出す動きは使わない（見出しと表は最初から見える） */
   if(!('IntersectionObserver' in window))return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var sel='.ttl,.lead,.cases li,.svc li,.works div,.feat li,.spec,.proc,.svc-links,.banner h2,.cta .wrap>*,section .wrap>p,.doc h2,.doc p,.doc ul,.doc table,.faq dl,.flow li,.flow>*';
