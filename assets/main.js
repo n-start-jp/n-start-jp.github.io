@@ -36,8 +36,14 @@
       var fi=f.querySelector('input[type=file]'),file=fi&&fi.files[0];
       if(file&&file.size>FMAX*1024*1024){show('図面のファイルが'+FMAX+'MBを超えています。お手数ですが、メールでお送りください。',true);return;}
       if(file&&!GAS){btn.disabled=true;show('図面を送信しています。画面を閉じずにお待ちください。終わると、受付完了の画面に変わります。',false);
-        var fd=new FormData(f);fd.delete('_next');fd.delete('_honey');var t2=setTimeout(function(){btn.disabled=false;show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);},90000);
-        fetch(f.action,{method:'POST',body:fd,mode:'no-cors'}).then(function(){clearTimeout(t2);location.href='/thanks/';}).catch(function(){clearTimeout(t2);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);});return;}
+        // 2本立て：(1) 内容だけを確実な宛先（ajax）へ。「図面あり・ファイル名」を書き添える (2) 図面つきを no-cors で。(2) が落ちても (1) で依頼は届く
+        var done2=false,t2=setTimeout(fail2,90000);
+        function fail2(){if(done2)return;done2=true;clearTimeout(t2);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);}
+        var fa=new FormData(f);fa.delete('attachment');fa.append('図面','あり（'+file.name+'・'+Math.round(file.size/1024)+'KB）。図面つきのメールが別に届きます。届いていない時は、こちらからお客様へ図面をお願いしてください');
+        var fb=new FormData(f);fb.delete('_next');fb.delete('_honey');fb.set('_subject',(fb.get('_subject')||'')+'（図面つき）');
+        var pa=fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:fa,headers:{Accept:'application/json'}}).then(function(x){return x.json();});
+        var pb=fetch(f.action,{method:'POST',body:fb,mode:'no-cors'}).catch(function(){});
+        Promise.all([pa,pb]).then(function(r){if(done2)return;if(String(r[0].success)==='true'){done2=true;clearTimeout(t2);location.href='/thanks/';}else fail2();}).catch(fail2);return;}
       btn.disabled=true;show('送信しています。1分ほどかかることがあります。画面を閉じずにお待ちください。',false);
       var done=false,t=setTimeout(fail,75000);
       function fail(){if(done)return;done=true;clearTimeout(t);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);}
