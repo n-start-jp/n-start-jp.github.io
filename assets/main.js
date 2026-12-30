@@ -40,7 +40,11 @@
         var done2=false,t2=setTimeout(fail2,90000);
         function fail2(){if(done2)return;done2=true;clearTimeout(t2);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);}
         var fa=new FormData(f);fa.delete('attachment');fa.append('図面','あり（'+file.name+'・'+Math.round(file.size/1024)+'KB）。図面つきのメールが別に届きます。届いていない時は、こちらからお客様へ図面をお願いしてください');
-        var fb=new FormData(f);fb.delete('_next');fb.delete('_honey');fb.set('_subject',(fb.get('_subject')||'')+'（図面つき）');
+        // 図面の便は項目を絞る。2026-12-30 の試験：この宛先は、値に「株式会社」の4文字があると届かなかった（（株）は届いた）ため言い換える
+        var kk=function(v){return String(v||'').replace(/株式会社/g,'（株）').replace(/有限会社/g,'（有）').replace(/合同会社/g,'（同）');};
+        var fb=new FormData();fb.append('_subject','【加工事業部サイト】お見積り依頼（図面つき）');fb.append('_template','table');fb.append('_captcha','false');
+        fb.append('会社名',kk(f.querySelector('[name="会社名"]').value));fb.append('ご担当者名',kk(f.querySelector('[name="ご担当者名"]').value));fb.append('email',f.querySelector('[name="email"]').value);
+        fb.append('メモ','この便は図面のファイルです。ご依頼の内容は、同じ時刻に届く別のメールにあります');fb.append('attachment',file);
         fetch(f.action,{method:'POST',body:fb,mode:'no-cors'}).catch(function(){}).then(function(){return new Promise(function(r){setTimeout(r,4000);});})
           .then(function(){return fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:fa,headers:{Accept:'application/json'}});}).then(function(x){return x.json();})
           .then(function(j){if(done2)return;if(String(j.success)==='true'){done2=true;clearTimeout(t2);location.href='/thanks/';}else fail2();}).catch(fail2);return;}
