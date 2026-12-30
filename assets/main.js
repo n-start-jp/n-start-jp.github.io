@@ -38,7 +38,7 @@
       if(file&&!GAS){btn.disabled=true;show('図面を送信しています。画面を閉じずにお待ちください。終わると、受付完了の画面に変わります。',false);
         // 2本立て：(1) 内容だけを確実な宛先（ajax）へ。「図面あり・ファイル名」を書き添える (2) 図面つきを no-cors で。(2) が落ちても (1) で依頼は届く
         var done2=false,t2=setTimeout(fail2,90000);
-        function fail2(){if(done2)return;done2=true;clearTimeout(t2);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);}
+        function fail2(m){if(done2)return;done2=true;clearTimeout(t2);btn.disabled=false;window.__formErr=String((m&&m.message)||m||'timeout').slice(0,90);if(window.gtag)gtag('event','form_error',{form_page:location.pathname,form_reason:window.__formErr});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);}
         var fa=new FormData(f);fa.delete('attachment');fa.append('図面','あり（'+file.name+'・'+Math.round(file.size/1024)+'KB）。図面つきのメールが別に届きます。届いていない時は、こちらからお客様へ図面をお願いしてください');
         // 図面の便は項目を絞る。2026-12-30 の試験：この宛先は、値に「株式会社」の4文字があると届かなかった（（株）は届いた）ため言い換える
         var kk=function(v){return String(v||'').replace(/株式会社/g,'（株）').replace(/有限会社/g,'（有）').replace(/合同会社/g,'（同）');};
@@ -47,11 +47,11 @@
         fb.append('メモ','この便は図面のファイルです。ご依頼の内容は、同じ時刻に届く別のメールにあります');fb.append('attachment',file);
         fetch(f.action,{method:'POST',body:fb,mode:'no-cors'}).catch(function(){}).then(function(){return new Promise(function(r){setTimeout(r,4000);});})
           .then(function(){return fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:fa,headers:{Accept:'application/json'}});}).then(function(x){return x.json();})
-          .then(function(j){if(done2)return;if(String(j.success)==='true'){done2=true;clearTimeout(t2);location.href='/thanks/';}else fail2();}).catch(fail2);return;}
+          .then(function(j){if(done2)return;if(String(j.success)==='true'){done2=true;clearTimeout(t2);location.href='/thanks/';}else fail2(j&&j.message);}).catch(fail2);return;}
       btn.disabled=true;show('送信しています。1分ほどかかることがあります。画面を閉じずにお待ちください。',false);
       var done=false,t=setTimeout(fail,75000);
-      function fail(){if(done)return;done=true;clearTimeout(t);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);}
-      function ok(j){if(done)return;if(String(j.success)==='true'){done=true;clearTimeout(t);location.href='/thanks/';}else fail();}
+      function fail(m){if(done)return;done=true;clearTimeout(t);btn.disabled=false;window.__formErr=String((m&&m.message)||m||'timeout').slice(0,90);if(window.gtag)gtag('event','form_error',{form_page:location.pathname,form_reason:window.__formErr});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);}
+      function ok(j){if(done)return;if(String(j.success)==='true'){done=true;clearTimeout(t);location.href='/thanks/';}else fail(j&&j.message);}
       if(GAS){
         var d={page:location.pathname};new FormData(f).forEach(function(v,k){if(typeof v==='string')d[k]=v;});
         new Promise(function(res,rej){if(!file)return res();var r=new FileReader();r.onload=function(){d.file={name:file.name,type:file.type,data:String(r.result).split(',')[1]};res();};r.onerror=rej;r.readAsDataURL(file);})
