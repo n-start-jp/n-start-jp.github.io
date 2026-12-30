@@ -389,3 +389,26 @@ html[data-theme="paper"] .sub-sec+.sub-sec{border-top:1px solid var(--line);padd
 html[data-theme="paper"] .doc .cs,html[data-theme="paper"] .doc .col-list,html[data-theme="paper"] .doc .doc-crumb,html[data-theme="paper"] .doc ol.proc{padding-left:0}
 html[data-theme="paper"] .doc ol.proc+table.spec,html[data-theme="paper"] .doc ol.proc+.tw{margin-top:40px}
 @media (max-width:760px){.kv-ph img{height:168px}.kv-cta{margin-top:12px;gap:8px}}
+
+/* ===== 2026-12-30 見積りフォーム（図面の添付・項目を絞る） ===== */
+html[data-theme="paper"] .cform .f-grid.f-3{grid-template-columns:repeat(3,1fr)}
+html[data-theme="paper"] .cform .f-file{display:block;border:1px dashed var(--ink);background:var(--paper);padding:18px 20px;margin:6px 0 18px;font-weight:700}
+html[data-theme="paper"] .cform .f-file input{display:block;width:100%;margin:10px 0 8px;padding:10px;background:#fff;border:1px solid var(--line);font-weight:400}
+html[data-theme="paper"] .cform .f-file small{display:block;font-weight:400;color:var(--sub);font-size:13px;line-height:1.7}
+html[data-theme="paper"] .cform .f-priv{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.8;color:var(--sub)}
+html[data-theme="paper"] .cform .f-priv b{display:block;color:var(--ink);background:none;padding:0;font-size:13px;margin-bottom:2px}
+html[data-theme="paper"] .cform .f-btns .btn-main{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+html[data-theme="paper"] .cform .f-btns .btn-key{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+@media(max-width:760px){html[data-theme="paper"] .cform .f-grid.f-3{grid-template-columns:1fr}}
+html[data-theme="paper"] .cform .f-file{cursor:pointer}
+html[data-theme="paper"] .cform .f-file input{position:absolute;width:1px;height:1px;opacity:0;margin:0;padding:0;border:0}
+html[data-theme="paper"] .cform .f-file:focus-within .f-pick{outline:2px solid var(--blue);outline-offset:2px}
+html[data-theme="paper"] .cform .f-pick{display:inline-block;margin:12px 14px 8px 0;padding:0 28px;min-height:52px;line-height:52px;background:#fff;border:1px solid var(--ink);font-weight:700;font-size:16px}
+html[data-theme="paper"] .cform .f-name{display:inline-block;font-weight:400;font-size:14px;color:var(--sub);word-break:break-all}
+html[data-theme="paper"] .cform .f-priv{font-size:14px}
+html[data-theme="paper"] .cform label b{font-weight:700}
+html[data-theme="paper"] #form,html[data-theme="paper"] #contact,html[data-theme="paper"] form.cform{scroll-margin-top:96px}
+html[data-theme="paper"] .cform .f-pick{display:block;width:max-content;min-width:220px;text-align:center;margin:12px 0 8px}
+html[data-theme="paper"] .cform .f-name{display:block;margin-bottom:6px}
+@media(min-width:1101px){html[data-theme="paper"] #service .svc-links .links{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){html[data-theme="paper"] .kv-tel{margin-bottom:22px}html[data-theme="paper"] .cform .f-pick{width:100%}}

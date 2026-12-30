@@ -88,19 +88,19 @@
   <p class="note">メールでも同じようにお受けします：<a href="mailto:sales@n-start.jp?subject=%E8%A6%8B%E7%A9%8D%E3%82%8A%E3%83%BB%E7%9B%B8%E8%AB%87%E3%81%AE%E4%BE%9D%E9%A0%BC" style="color:var(--key);font-weight:700">sales@n-start.jp</a>（図面を添付してください）</p>
   <div class="f-grid">
     <label>会社名<b>必須</b><input type="text" name="会社名" required autocomplete="organization"></label>
-    <label>お名前<b>必須</b><input type="text" name="お名前" required autocomplete="name"></label>
+    <label>ご担当者名<b>必須</b><input type="text" name="ご担当者名" required autocomplete="name"></label>
     <label>メールアドレス<b>必須</b><input type="email" name="email" required autocomplete="email"></label>
     <label>電話番号<input type="tel" name="電話番号" autocomplete="tel"></label>
   </div>
-  <label>ご相談の内容<b>必須</b><textarea name="ご相談の内容" rows="6" required placeholder="例：フランジの旋盤加工（材料支給・図面あり）／同じ部品を毎月／摩耗した軸受部を補修したい"></textarea></label>
-  <div class="f-grid">
+  <label class="f-file">図面（PDF・画像・CAD）<input type="file" name="attachment" accept="image/*,.pdf,.dxf,.dwg,.step,.stp,.igs,.iges,.zip"><span class="f-pick">図面を選ぶ</span><span class="f-name">選ばれていません（無くても送れます）</span><small>1ファイル・5MBまで。複数ある時は ZIP にまとめるか、メールでお送りください。図面が無い時は、現物や手描きの写真でも構いません。</small></label>
+  <div class="f-grid f-3">
+    <label>材質<input type="text" name="材質" placeholder="例：SUS304／SUS316L／分からない"></label>
     <label>数量<input type="text" name="数量" placeholder="例：毎月50個／100枚／数個"></label>
     <label>ご希望の納期<input type="text" name="納期" placeholder="例：○月○日まで／急ぎ"></label>
-    <label>材質<input type="text" name="材質" placeholder="例：SUS304／SUS316L／分からない"></label>
-    <label>材料<select name="材料"><option value="未定・相談したい">未定・相談したい</option><option value="材料支給">材料支給</option><option value="材料込み">材料込み</option></select></label>
   </div>
-  <p class="note">分からない項目は空欄で構いません。<b>図面・写真がある方は「図面を付けて送る」</b>を押すと、入力した内容が入ったメールが開きます。図面（PDF・画像・DXF・DWG・STEP・ZIP・手描きの写真）を添付してお送りください。図面・数量・材質がそろってから、2営業日以内の回答を目安にしています。「図面なしで、内容だけ送る」の送信内容は、フォーム送信サービス（FormSubmit）を経由して当社に届き、お見積り・ご連絡の目的以外には使用しません。</p>
-  <div class="f-btns"><button class="btn btn-key" type="button" data-mail="1">図面を付けて送る（メール）</button><button class="btn btn-main" type="submit">図面なしで、内容だけ送る</button></div>
+  <label>ご相談の内容・補足<textarea name="ご相談の内容" rows="4" placeholder="例：材料支給・図面あり／同じ部品を毎月／摩耗した軸受部を補修したい（空欄でも送れます）"></textarea></label>
+  <div class="f-btns"><button class="btn btn-main" type="submit">この内容で見積りを依頼する</button><button class="btn btn-key" type="button" data-mail="1">メールで送る</button></div>
+  <p class="note f-priv"><b>図面と個人情報の取り扱い</b>お預かりした図面とご連絡先は、お見積り・加工の手配・ご連絡の目的にだけ使います。見積りのために協力工場へ図面を見せる時は、貴社名を伏せます。秘密保持契約（NDA）が必要な場合は、先にお申し付けください。分からない項目は空欄で構いません。図面・数量・材質がそろってから、2営業日以内の回答を目安にしています。フォームの内容は、フォーム送信サービス（FormSubmit）を経由して当社に届きます。</p>
 </form>
   </div>
 </section>
@@ -110,7 +110,7 @@
     <div class="doc">
 <h2>お見積りから納品までの流れ</h2>
 <ol class="proc">
-<li><b>図面を送る</b>　上のフォームの「図面を付けて送る」か、メール（sales@n-start.jp）で。PDF・画像・DXF・DWG・STEP・手描きのスケッチのどれでも構いません。</li>
+<li><b>図面を送る</b>　上のフォームに図面を付けて送るか、メール（sales@n-start.jp）で。PDF・画像・DXF・DWG・STEP・手描きのスケッチのどれでも構いません。</li>
 <li><b>回答</b>　図面・数量・材質がそろってから、2営業日以内を目安にお返事します。加工先との確認に時間がかかる品物は、その旨と回答の予定日を先にお伝えします。</li>
 <li><b>試作・初品</b>　繰り返し・量産の前に、試作や初品で寸法を確かめられます。</li>
 <li><b>量産</b>　初品の確認が済んでから本数に入ります。分納もご相談ください。</li>

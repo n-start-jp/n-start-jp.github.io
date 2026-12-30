@@ -19,11 +19,12 @@
   nums.forEach(function(n){io2.observe(n);});
 })();
 (function(){
-  var fs=document.querySelectorAll('form.cform');if(!fs.length)return;var GAS='';
+  var fs=document.querySelectorAll('form.cform');if(!fs.length)return;var GAS='',FMAX=5;
   [].forEach.call(fs,function(f){
     var btn=f.querySelector('button[type=submit]'),mb=f.querySelector('[data-mail]'),box=document.createElement('div');box.className='f-msg';box.setAttribute('role','status');box.hidden=true;f.appendChild(box);
+    (function(){var fi=f.querySelector('input[type=file]'),nm=f.querySelector('.f-name');if(fi&&nm)fi.addEventListener('change',function(){nm.textContent=fi.files[0]?fi.files[0].name:'選ばれていません（無くても送れます）';});})();
     function val(n){var e=f.querySelector('[name="'+n+'"]');return e?e.value.trim():'';}
-    function text(mx){var v=val('ご相談の内容');if(mx&&v.length>mx)v=v.slice(0,mx)+'\n（長いため途中までです。続きは、画面の「内容をコピーする」から貼り付けてください）';return ['会社名','お名前','電話番号','材質','材料','数量','納期'].map(function(n){return '【'+n+'】'+val(n);}).join('\n')+'\n【ご相談の内容】\n'+v+'\n\n※図面・写真をこのメールに添付してください\n';}
+    function text(mx){var v=val('ご相談の内容');if(mx&&v.length>mx)v=v.slice(0,mx)+'\n（長いため途中までです。続きは、画面の「内容をコピーする」から貼り付けてください）';return ['会社名','ご担当者名','電話番号','材質','数量','納期'].map(function(n){return '【'+n+'】'+val(n);}).join('\n')+'\n【ご相談の内容】\n'+v+'\n\n※図面・写真をこのメールに添付してください\n';}
     function mail(){return 'mailto:sales@n-start.jp?subject='+encodeURIComponent('見積り・相談の依頼（'+val('会社名')+'）')+'&body='+encodeURIComponent(text(600));}
     function show(t,m){box.hidden=false;box.innerHTML='';var p=document.createElement('p');p.textContent=t;box.appendChild(p);if(!m)return;
       var a=document.createElement('a');a.className='btn btn-key';a.href=mail();a.textContent='入力した内容でメールを開く';box.appendChild(a);
@@ -33,7 +34,8 @@
       if(!window.fetch||!window.FormData||!window.Promise)return;
       e.preventDefault();if(btn.disabled)return;
       var fi=f.querySelector('input[type=file]'),file=fi&&fi.files[0];
-      if(file&&file.size>10*1024*1024){show('図面のファイルが10MBを超えています。お手数ですが、メールでお送りください。',true);return;}
+      if(file&&file.size>FMAX*1024*1024){show('図面のファイルが'+FMAX+'MBを超えています。お手数ですが、メールでお送りください。',true);return;}
+      if(file&&!GAS){if(btn.dataset.go)return;btn.dataset.go='1';show('図面を送信しています。画面を閉じずにお待ちください。終わると、受付完了の画面に変わります。',false);setTimeout(function(){btn.disabled=true;},50);f.submit();return;}
       btn.disabled=true;show('送信しています。1分ほどかかることがあります。画面を閉じずにお待ちください。',false);
       var done=false,t=setTimeout(fail,75000);
       function fail(){if(done)return;done=true;clearTimeout(t);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);}
