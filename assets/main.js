@@ -35,7 +35,9 @@
       e.preventDefault();if(btn.disabled)return;
       var fi=f.querySelector('input[type=file]'),file=fi&&fi.files[0];
       if(file&&file.size>FMAX*1024*1024){show('図面のファイルが'+FMAX+'MBを超えています。お手数ですが、メールでお送りください。',true);return;}
-      if(file&&!GAS){if(btn.dataset.go)return;btn.dataset.go='1';show('図面を送信しています。画面を閉じずにお待ちください。終わると、受付完了の画面に変わります。',false);setTimeout(function(){btn.disabled=true;},50);f.submit();return;}
+      if(file&&!GAS){btn.disabled=true;show('図面を送信しています。画面を閉じずにお待ちください。終わると、受付完了の画面に変わります。',false);
+        var fd=new FormData(f);fd.delete('_next');fd.delete('_honey');var t2=setTimeout(function(){btn.disabled=false;show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);},90000);
+        fetch(f.action,{method:'POST',body:fd,mode:'no-cors'}).then(function(){clearTimeout(t2);location.href='/thanks/';}).catch(function(){clearTimeout(t2);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);});return;}
       btn.disabled=true;show('送信しています。1分ほどかかることがあります。画面を閉じずにお待ちください。',false);
       var done=false,t=setTimeout(fail,75000);
       function fail(){if(done)return;done=true;clearTimeout(t);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);}
