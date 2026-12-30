@@ -41,9 +41,9 @@
         function fail2(){if(done2)return;done2=true;clearTimeout(t2);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);}
         var fa=new FormData(f);fa.delete('attachment');fa.append('図面','あり（'+file.name+'・'+Math.round(file.size/1024)+'KB）。図面つきのメールが別に届きます。届いていない時は、こちらからお客様へ図面をお願いしてください');
         var fb=new FormData(f);fb.delete('_next');fb.delete('_honey');fb.set('_subject',(fb.get('_subject')||'')+'（図面つき）');
-        var pa=fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:fa,headers:{Accept:'application/json'}}).then(function(x){return x.json();});
-        var pb=fetch(f.action,{method:'POST',body:fb,mode:'no-cors'}).catch(function(){});
-        Promise.all([pa,pb]).then(function(r){if(done2)return;if(String(r[0].success)==='true'){done2=true;clearTimeout(t2);location.href='/thanks/';}else fail2();}).catch(fail2);return;}
+        fetch(f.action,{method:'POST',body:fb,mode:'no-cors'}).catch(function(){}).then(function(){return new Promise(function(r){setTimeout(r,4000);});})
+          .then(function(){return fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:fa,headers:{Accept:'application/json'}});}).then(function(x){return x.json();})
+          .then(function(j){if(done2)return;if(String(j.success)==='true'){done2=true;clearTimeout(t2);location.href='/thanks/';}else fail2();}).catch(fail2);return;}
       btn.disabled=true;show('送信しています。1分ほどかかることがあります。画面を閉じずにお待ちください。',false);
       var done=false,t=setTimeout(fail,75000);
       function fail(){if(done)return;done=true;clearTimeout(t);btn.disabled=false;if(window.gtag)gtag('event','form_error',{form_page:location.pathname});show('フォームの受付を確認できませんでした。お手数ですが、メールでお送りください。',true);}
